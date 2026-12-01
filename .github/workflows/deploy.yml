@@ -31,7 +31,7 @@ jobs:
         run: npm test
 
       - name: Pausa para observar CI
-        run: sleep 15
+        run: sleep 7
 
   build:
     name: BUILD - preparar sitio
@@ -58,7 +58,7 @@ jobs:
           path: public
 
       - name: Pausa para observar BUILD
-        run: sleep 15
+        run: sleep 7
 
   deploy:
     name: CD - publicar en GitHub Pages
@@ -69,7 +69,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Pausa para observar CD
-        run: sleep 15
+        run: sleep 7
 
       - name: Publicar artefacto en GitHub Pages
         id: deployment
