@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mini laboratorio para descubrir CI/CD con GitHub Actions y GitHub Pages.">
+  <title>ColorLab | Mini laboratorio CI/CD</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="ColorLab inicio">
+        <span class="brand-mark">C</span>
+        <span>ColorLab<span class="brand-dot">.</span></span>
+      </a>
+      <span class="version-pill"><span class="pulse"></span> DEMO EN VIVO</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">TU PRIMER PIPELINE</p>
+      <h1>Un pequeño cambio.<br><span>Un gran recorrido.</span></h1>
+      <p class="intro">Presiona el botón, explora los colores y descubre cómo una aplicación puede cambiar para todos sin instalar ni actualizar nada en sus computadoras.</p>
+    </section>
+
+    <section class="lab-card" aria-labelledby="lab-title">
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">ZONA DE EXPERIMENTACIÓN</p>
+          <h2 id="lab-title">Cambia el ambiente</h2>
+        </div>
+        <span class="sparkle" aria-hidden="true">✳</span>
+      </div>
+      <div class="color-stage" id="colorStage">
+        <div class="stage-content">
+          <span class="stage-label">COLOR ACTUAL</span>
+          <p class="stage-name" id="colorName">Azul eléctrico</p>
+          <p class="stage-code" id="colorCode">#3563F6</p>
+        </div>
+        <div class="stage-orb orb-one"></div>
+        <div class="stage-orb orb-two"></div>
+      </div>
+      <div class="controls">
+        <button class="change-button" id="changeColor" type="button">
+          <span class="button-icon" aria-hidden="true">↗</span>
+          Cambiar color
+        </button>
+        <p class="hint" id="changeHint" aria-live="polite">Hay más colores por descubrir.</p>
+      </div>
+      <div class="swatches" id="swatches" aria-label="Paleta de colores">
+        <span class="swatch active" style="--swatch:#3563F6" title="Azul eléctrico"></span>
+        <span class="swatch" style="--swatch:#16A085" title="Verde menta"></span>
+        <span class="swatch" style="--swatch:#F39C4A" title="Naranja solar"></span>
+        <span class="swatch" style="--swatch:#9B6DDB" title="Violeta creativo"></span>
+      </div>
+    </section>
+
+    <section class="pipeline-note">
+      <div class="note-icon" aria-hidden="true">⌁</div>
+      <div>
+        <h3>¿Qué tiene que ver esto con CI/CD?</h3>
+        <p>Hoy tú solo ves una página web. Detrás, hay un proceso que puede probar cada cambio y publicarlo automáticamente para todos.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>HECHO PARA APRENDER · 2.º SEMESTRE</span>
+      <span>COLORLAB <span class="footer-dot">●</span> CI/CD</span>
+    </footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
