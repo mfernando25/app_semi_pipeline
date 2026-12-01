@@ -1,16 +1,18 @@
 # ColorLab — Mini laboratorio CI/CD
 
-Una pequeña aplicación web para demostrar cómo un cambio en el código puede pasar por pruebas automáticas (CI) y publicarse automáticamente (CD).
+Una pequeña aplicación web para demostrar cómo un cambio de código se prueba, se prepara y se publica automáticamente.
 
-## ¿Qué veremos?
+**Aplicación:** https://mfernando25.github.io/app_semi_pipeline/
 
-1. **Aplicación:** una página que cambia de color al presionar un botón.
-2. **GitHub:** repositorio donde se almacena el código.
-3. **CI:** GitHub Actions ejecuta seis pruebas automáticas.
-4. **CD:** si las pruebas pasan, GitHub Pages publica la nueva versión.
-5. **Usuario:** los estudiantes refrescan la página y ven el cambio, sin instalar ni actualizar archivos.
+## El pipeline tiene tres etapas
 
-## Ejecutar localmente
+1. **CI — Ejecutar pruebas:** GitHub Actions ejecuta seis pruebas automáticas para comprobar la lógica de la aplicación. Si alguna falla, las siguientes etapas no se ejecutan.
+2. **BUILD — Preparar sitio:** reúne los archivos de `site/`, comprueba que exista `index.html` y crea el artefacto `github-pages`.
+3. **CD — Publicar en GitHub Pages:** despliega ese artefacto y deja la nueva versión disponible para los usuarios.
+
+El workflow está en `.github/workflows/deploy.yml`.
+
+## Ejecutar las pruebas localmente
 
 Requiere Node.js 20 o superior.
 
@@ -24,27 +26,20 @@ Para abrir la aplicación localmente, sirve la carpeta `site` con cualquier serv
 npx serve site
 ```
 
-## Pipeline
+## Publicación
 
-El workflow está en `.github/workflows/deploy.yml`.
+GitHub Pages debe tener **Settings → Pages → Source: GitHub Actions**.
 
-- El job `test` se ejecuta primero.
-- El job `deploy` depende de que las pruebas terminen correctamente.
-- Los archivos publicados están en `site/`.
-
-## Publicación inicial
-
-En GitHub, entra a **Settings → Pages** y configura **Source: GitHub Actions**.
-
-Después de cada `git push` a `main`, el pipeline probará y publicará automáticamente la aplicación.
+Cada `git push` a `main` activa las tres etapas del pipeline.
 
 ## Actividad en clase
 
-1. Abre la URL publicada y prueba el botón.
-2. Observa el workflow en la pestaña **Actions**.
-3. El docente cambia un texto o color en `site/index.html` o `site/styles.css`.
-4. El docente hace `git add .`, `git commit` y `git push`.
-5. Observa cómo se ejecutan las pruebas y luego el despliegue.
-6. Refresca la página para ver la nueva versión.
+1. Los estudiantes abren la aplicación y prueban el botón **Cambiar color**.
+2. El docente modifica un texto en `site/index.html` o un estilo en `site/styles.css`.
+3. El docente ejecuta `git add .`, `git commit -m "Actualizar ColorLab"` y `git push`.
+4. El grupo observa las tres etapas en **Actions**.
+5. Cuando CI, BUILD y CD están en verde, los estudiantes refrescan la página y ven la actualización.
 
-> Nota: el navegador puede conservar archivos en caché durante unos instantes. Si el cambio no aparece, realiza una recarga forzada.
+**Guía de clase:** consulta [GUIA_DE_CLASE.md](./GUIA_DE_CLASE.md) para el guion breve, preguntas y cierre.
+
+> Nota: si el navegador conserva la versión anterior, realiza una recarga forzada con Ctrl + F5. GitHub Pages aloja contenido estático; este laboratorio no ejecuta backend ni base de datos.
