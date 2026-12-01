@@ -1,0 +1,13 @@
+{
+  "name": "app-semi-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mini laboratorio introductorio de CI/CD con GitHub Actions y GitHub Pages",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
