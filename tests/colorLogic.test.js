@@ -15,9 +15,9 @@ test("vuelve al primer color después del último", () => {
   assert.equal(nextColorIndex(3), 0);
 });
 
-test("admite índices fuera del rango", () => {
+test("normaliza índices fuera del rango antes de avanzar", () => {
   assert.equal(nextColorIndex(4), 1);
-  assert.equal(nextColorIndex(-1), 3);
+  assert.equal(nextColorIndex(-1), 0);
 });
 
 test("rechaza una cantidad de colores inválida", () => {
