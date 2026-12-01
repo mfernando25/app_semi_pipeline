@@ -12,6 +12,12 @@ Una pequeña aplicación web para demostrar cómo un cambio de código se prueba
 
 El workflow está en `.github/workflows/deploy.yml`.
 
+## Guías del laboratorio
+
+- [Guía de clase: cómo explicar CI, BUILD y CD](./GUIA_DE_CLASE.md)
+- [Guía de cambios: ideas sencillas para modificar la web](./GUIA_CAMBIOS.md)
+- [Guía de pruebas: qué comprueba CI y cómo ampliar las pruebas](./GUIA_PRUEBAS.md)
+
 ## Ejecutar las pruebas localmente
 
 Requiere Node.js 20 o superior.
@@ -39,7 +45,5 @@ Cada `git push` a `main` activa las tres etapas del pipeline.
 3. El docente ejecuta `git add .`, `git commit -m "Actualizar ColorLab"` y `git push`.
 4. El grupo observa las tres etapas en **Actions**.
 5. Cuando CI, BUILD y CD están en verde, los estudiantes refrescan la página y ven la actualización.
-
-**Guía de clase:** consulta [GUIA_DE_CLASE.md](./GUIA_DE_CLASE.md) para el guion breve, preguntas y cierre.
 
 > Nota: si el navegador conserva la versión anterior, realiza una recarga forzada con Ctrl + F5. GitHub Pages aloja contenido estático; este laboratorio no ejecuta backend ni base de datos.
