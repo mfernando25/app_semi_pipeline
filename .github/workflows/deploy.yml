@@ -1,4 +1,4 @@
-name: ColorLab - CI y CD
+name: ColorLab - CI, Build y CD
 
 on:
   push:
@@ -30,13 +30,10 @@ jobs:
       - name: Ejecutar pruebas automáticas
         run: npm test
 
-  deploy:
-    name: CD - publicar en GitHub Pages
+  build:
+    name: BUILD - preparar sitio
     needs: test
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Descargar el código
         uses: actions/checkout@v4
@@ -44,16 +41,27 @@ jobs:
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Preparar archivos del sitio
+      - name: Preparar archivos publicables
         run: |
           mkdir public
           cp -r site/. public/
+          test -f public/index.html
+          echo "Sitio preparado correctamente:"
+          find public -maxdepth 1 -type f -printf '%f\\n'
 
-      - name: Subir artefacto
+      - name: Crear artefacto para publicación
         uses: actions/upload-pages-artifact@v3
         with:
           path: public
 
-      - name: Desplegar sitio
+  deploy:
+    name: CD - publicar en GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar artefacto en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
