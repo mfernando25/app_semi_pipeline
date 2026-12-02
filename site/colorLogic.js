@@ -2,7 +2,8 @@ export const COLORS = [
   { name: "Azul eléctrico", hex: "#3563F6" },
   { name: "Verde menta", hex: "#16A085" },
   { name: "Naranja solar", hex: "#F39C4A" },
-  { name: "Violeta creativo", hex: "#9B6DDB" }
+  { name: "Violeta creativo", hex: "#9B6DDB" },
+  { name: "Violeta creativo", hex: "#3f1f6b" }
 ];
 
 export function nextColorIndex(currentIndex, total = COLORS.length) {
