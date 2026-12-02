@@ -1,6 +1,6 @@
 export const COLORS = [
-  { name: "Azul eléctrico", hex: "#3563F6" },
-  { name: "Verde menta", hex: "#16A085" },
+  { name: "Azul eléctrico", hex: "#a70fc2db" },
+  { name: "Verde menta", hex: "#06c410" },
   { name: "Naranja solar", hex: "#F39C4A" },
   { name: "Violeta creativo", hex: "#9B6DDB" }
 ];
